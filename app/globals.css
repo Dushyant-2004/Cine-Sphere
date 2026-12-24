@@ -1,0 +1,1074 @@
+@tailwind utilities;
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-700-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: hsl(var(--background));
+  --panel: hsl(var(--card));
+  --line: hsl(var(--border));
+  --text: #f4f3ef;
+  --muted: #b2b3b4;
+  --background: 18 10% 8%;
+  --foreground: 42 44% 94%;
+  --primary: 12 100% 66%;
+  --primary-foreground: 15 25% 9%;
+  --secondary: 22 36% 27%;
+  --secondary-foreground: var(--foreground);
+  --card: 15 9% 12%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted-foreground: 30 10% 73%;
+  --destructive: 3 92% 70%;
+  --destructive-foreground: var(--primary-foreground);
+  --border: 28 9% 24%;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: .5rem;
+  --accent: hsl(var(--primary));
+  --paper: #f1eadc;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding: 24px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: clamp(1.125rem, 1.08rem + .24vw, 1.25rem);
+  line-height: 1.55;
+}
+.wrap {
+  width: min(1440px, 92%);
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid #24262a;
+  background: #151312;
+}
+.bar,
+.barTools,
+.logo,
+.logoMark,
+.actions,
+.metadata,
+.kicker,
+.sectionHead,
+.tabs,
+.cardText,
+.textLink,
+.venue,
+.showRow,
+.legend,
+.filters,
+.stats,
+.button,
+.outline,
+.glass,
+.assistantLink,
+.movieCard small,
+.metadata span,
+footer a,
+.menu {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 74px;
+  gap: 5%;
+}
+.logo {
+  font-size: 1.563rem;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  white-space: nowrap;
+  gap: 8px;
+}
+.logoMark {
+  color: #151315;
+  background: var(--accent);
+  width: 33px;
+  height: 33px;
+  justify-content: center;
+  border-radius: 9px;
+}
+.logo small {
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  border: 1px solid #4a5343;
+  border-radius: 4px;
+  padding: 3px 4px;
+  align-self: center;
+  margin-left: -3px;
+}
+.bar nav {
+  display: flex;
+  gap: 32px;
+  height: 100%;
+  align-items: center;
+}
+.bar nav a {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  color: var(--muted);
+  font-size: 1.063rem;
+  font-weight: 600;
+  position: relative;
+}
+.bar nav a.active {
+  color: var(--accent);
+}
+.bar nav a.active:after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  height: 2px;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+}
+.barTools {
+  margin-left: auto;
+  gap: 22px;
+}
+.assistantLink,
+.textLink {
+  gap: 8px;
+  font-weight: 600;
+  font-size: 1.063rem;
+}
+.assistantLink {
+  color: #f4d6c9;
+}
+.menu {
+  display: none;
+}
+.skip {
+  position: fixed;
+  left: -200px;
+  top: 6px;
+  z-index: 8;
+  background: white;
+  color: black;
+  padding: 12px;
+}
+.skip:focus {
+  left: 8px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  transition:
+    color 0.18s,
+    background 0.18s,
+    transform 0.18s;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+.textLink:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid #91d6ff;
+  outline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.button,
+.outline,
+.glass {
+  width: fit-content;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  padding: 13px 19px;
+  font-size: 1.063rem;
+  font-weight: 700;
+  line-height: 20px;
+}
+.button {
+  color: #1e160d;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.button:hover {
+  background: #ffab8f;
+  color: #15110b;
+}
+.outline,
+.glass {
+  border: 1px solid #4a4a4c;
+  background: #24201d;
+  color: white;
+}
+.glass {
+  background: #ffffff0e;
+  border-color: #ffffff47;
+  backdrop-filter: blur(7px);
+}
+.small {
+  padding: 8px 14px;
+}
+.home {
+  padding-top: 26px;
+}
+.kicker {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.938rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  gap: 10px;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.045em;
+}
+.metadata {
+  gap: 10px;
+  font-weight: 550;
+  font-size: 1rem;
+  color: #e2ded9;
+}
+.metadata span {
+  gap: 5px;
+}
+.cert,
+.rating {
+  font-family: var(--font-body);
+  font-size: 0.938rem;
+  font-weight: 600;
+  border: 1px solid #ffffff55;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.metadata i,
+.movieCard i {
+  font-style: normal;
+  color: #a09d99;
+}
+.actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tabs b {
+  background: var(--accent);
+}
+.shelf {
+  margin: 38px 0 52px;
+}
+.sectionHead {
+  justify-content: space-between;
+  gap: 14px;
+}
+.sectionHead h2 {
+  margin: 7px 0 0;
+}
+.accent,
+.textLink {
+  color: var(--accent);
+}
+h2 {
+  font-size: clamp(1.755rem, 2.75vw, 2.7rem);
+  line-height: 1.1;
+}
+h3 {
+  font-size: 1.375rem;
+}
+.tabs {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.tabs button {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #b8b7b6;
+  padding: 8px 14px;
+  background: #151814;
+  border: 1px solid #303237;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tabs button[aria-pressed="true"] {
+  color: #d7ffa0;
+  border-color: #52643e;
+  background: #28331f;
+}
+.tabs b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.poster {
+  border: 1px solid #ffffff18;
+  border-radius: 11px;
+  aspect-ratio: 0.86;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+.poster.ember {
+  background-position: 72% center;
+}
+.poster:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #08090df0, transparent 55%);
+}
+.posterTitle {
+  position: absolute;
+  bottom: 8%;
+  left: 7%;
+  right: 7%;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff1d9;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: clamp(1.375rem, 2.64vw, 2.903rem);
+  line-height: 0.99;
+  text-shadow: 0 2px 10px #000;
+}
+.poster.neon .posterTitle {
+  font-family: var(--font-body);
+  color: #ff93a4;
+  font-style: italic;
+}
+.poster.road .posterTitle {
+  color: #ffe189;
+  font-style: italic;
+}
+.poster.pines .posterTitle {
+  font-weight: 400;
+  letter-spacing: 0.09em;
+}
+.rating {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #121418ae;
+  color: white;
+}
+.movieCard:hover .poster {
+  border-color: #ff916e;
+}
+.cardText {
+  justify-content: space-between;
+  margin: 13px 0 6px;
+}
+.cardText svg {
+  color: #a5a6a8;
+}
+.movieCard small {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.938rem;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 16px 0;
+}
+.duo,
+.bookingLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.duo .panel {
+  margin: 0;
+}
+.panel h2 {
+  margin: 12px 0;
+}
+.panel p,
+.page p,
+footer p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 10px 0 18px;
+}
+.aiPromo {
+  background: radial-gradient(at right bottom, #30263d, #15161b 75%);
+}
+.experience {
+  background: radial-gradient(at right bottom, #35271c, #15161b 75%);
+}
+.venue {
+  gap: 14px;
+}
+.venue > svg:last-child {
+  margin-left: auto;
+}
+.venue p {
+  margin: 4px 0;
+}
+.venue > svg:first-child {
+  color: var(--accent);
+}
+footer {
+  padding: 30px 0 35px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+footer p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+footer a {
+  gap: 6px;
+  font-size: 1.063rem;
+}
+.page {
+  padding-block: 44px 75px;
+  min-height: 65vh;
+}
+.page h1,
+.authForm h1 {
+  font-size: clamp(2.43rem, 4.95vw, 4.455rem);
+  margin: 10px 0 22px;
+  line-height: 1.04;
+}
+.page section {
+  margin-block: 24px;
+}
+label {
+  font-size: 1.063rem;
+  font-weight: 600;
+  display: block;
+  text-transform: capitalize;
+}
+input,
+textarea,
+select {
+  background: #171413;
+  color: var(--text);
+  border: 1px solid #46484c;
+  border-radius: 7px;
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0 15px;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.filters {
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.filters label {
+  min-width: 140px;
+  flex: 1;
+}
+.filters svg {
+  vertical-align: middle;
+}
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background-size: cover;
+  background-position: center;
+  padding: 32px;
+  border-radius: 15px;
+}
+.detail img {
+  width: 20%;
+  min-height: 180px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.detail p {
+  max-width: 600px;
+}
+.showRow {
+  justify-content: space-between;
+  gap: 14px;
+  margin: 10px 0;
+}
+.showRow p {
+  margin: 4px 0;
+}
+.authForm,
+.ticket {
+  max-width: 540px;
+  margin: 60px auto;
+}
+.authForm .button,
+.authForm .textLink,
+.ticket .textLink {
+  margin-top: 18px;
+}
+.authForm h1 {
+  font-size: 2.43rem;
+}
+.scene {
+  height: 300px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.bookingLayout {
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+  align-items: start;
+}
+.screenLine {
+  text-align: center;
+  margin: 30px auto;
+  color: #f4dad0;
+  font:
+    0.938rem var(--font-body);
+  letter-spacing: 3px;
+  border-top: 3px solid #ffaf8a;
+  border-radius: 50%;
+  padding: 12px;
+}
+.mapScroll {
+  overflow-x: auto;
+  padding: 5px;
+}
+.seatGrid {
+  display: grid;
+  gap: 5px;
+}
+.seatGrid button {
+  padding: 7px 2px;
+  font:
+    0.938rem var(--font-body);
+  border-radius: 5px 5px 2px 2px;
+  min-height: 34px;
+}
+.available {
+  background: #284844;
+  color: #d8fff6;
+}
+.selected {
+  background: var(--accent);
+  color: #211509;
+}
+.held {
+  background: #6e5278;
+  color: white;
+}
+.booked {
+  background: #454752;
+  color: #e4e4e4;
+}
+.legend {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  font-size: 0.938rem;
+}
+.legend b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+}
+.summary {
+  margin-block: 24px;
+}
+.qr {
+  display: block;
+  width: 150px;
+  margin: 16px 0;
+}
+hr {
+  border: 0;
+  border-top: 1px dashed #555;
+  margin: 20px 0;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.stats {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stats div {
+  padding: 18px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.stats strong {
+  display: block;
+  font-size: 1.62rem;
+  margin-top: 8px;
+}
+[role="alert"] {
+  color: #ffb4a7 !important;
+}
+.ticket small {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1600px) {
+}
+@media (max-width: 900px) {
+  .bar {
+    gap: 5%;
+  }
+  .bar nav {
+    gap: 16px;
+  }
+  .barTools {
+    gap: 12px;
+  }
+  .grid {
+    gap: 14px;
+  }
+  .posterTitle {
+    font-size: 1.688rem;
+  }
+  .cardText h3 {
+    font-size: 1.188rem;
+  }
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 92%;
+  }
+  .bar {
+    height: 62px;
+  }
+  .logo {
+    font-size: 1.313rem;
+    gap: 5px;
+  }
+  .logoMark {
+    width: 29px;
+    height: 29px;
+  }
+  .logoMark svg {
+    width: 22px;
+  }
+  .barTools {
+    gap: 10px;
+  }
+  .assistantLink span {
+    display: none;
+  }
+  .menu {
+    display: flex;
+    padding: 4px;
+  }
+  .bar nav {
+    display: none;
+  }
+  .bar nav.open {
+    display: flex;
+    position: absolute;
+    z-index: 5;
+    top: 62px;
+    left: 0;
+    right: 0;
+    height: auto;
+    background: #181a1e;
+    padding: 16px 4%;
+    flex-wrap: wrap;
+  }
+  .bar nav a.active:after {
+    bottom: -5px;
+  }
+  .home {
+    padding-top: 14px;
+  }
+  .shelf {
+    margin: 28px 0 36px;
+  }
+  .kicker {
+    letter-spacing: 1.5px;
+    font-size: 0.875rem;
+  }
+  .sectionHead {
+    align-items: flex-end;
+  }
+  .textLink {
+    font-size: 1rem;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .posterTitle {
+    font-size: 1.563rem;
+  }
+  .movieCard small {
+    gap: 4px;
+    font-size: 0.938rem;
+    flex-wrap: wrap;
+  }
+  .duo,
+  .bookingLayout {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 19px;
+  }
+  .detail {
+    padding: 18px;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .detail img {
+    width: 25%;
+    min-height: 0;
+  }
+  .detail h1 {
+    font-size: 2.16rem;
+  }
+  .detail p {
+    font-size: 1rem;
+  }
+  .showRow {
+    flex-wrap: wrap;
+  }
+  .authForm {
+    margin: 40px 4%;
+  }
+  .page {
+    padding-top: 25px;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    flex-direction: column;
+  }
+  .filters label {
+    min-width: 40%;
+  }
+  .seating {
+    max-width: 100%;
+  }
+  .summary {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.scene {
+  position: relative;
+}
+.seatTooltip {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #151312;
+  color: #fff;
+  font-size: 1rem;
+}
+.outline:not(:focus-visible) {
+  outline: none;
+}
+
+/* The feature frame and its film selector share one continuous edge. */
+.spotlight {overflow:hidden;border:1px solid #514740;border-radius:12px;background:#1b1715}
+.featureFrame {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(430px,34vw,530px);overflow:hidden}
+.featureImage,.featureShade {position:absolute;inset:0;z-index:-1}
+.featureImage {background-size:cover;background-position:67% 50%}
+.featureShade {background:linear-gradient(90deg,#10120ff2,#11130eb5 28%,#19191024 61%,transparent),linear-gradient(0deg,#11120f68,transparent 42%)}
+.frameIndex,.featureLabel,.filmStrip small {font:600 0.875rem/1.3 var(--font-body);letter-spacing:1.4px;text-transform:uppercase}
+.frameIndex {position:absolute;right:24px;top:23px;color:#fff;display:flex;align-items:center;gap:8px;background:#17191180;border:1px solid #ffffff38;border-radius:4px;padding:6px 9px}
+.featureCopy {padding:40px 4.5%;width:min(660px,62%)}
+.featureLabel {display:inline-flex;align-items:center;gap:8px;color:var(--accent);letter-spacing:2px}
+.featureLabel i,.kicker i {background:var(--accent);width:7px;height:7px;display:inline-block;border-radius:50%}
+.featureCopy h1 {font-size:clamp(4.05rem,7.37vw,7.155rem);line-height:.91;letter-spacing:-.065em;font-weight:750;margin:18px 0 19px;overflow-wrap:anywhere}
+.featureCopy h1 em {display:block;color:var(--accent);font:italic 1.05em/.94 var(--font-display);letter-spacing:-.068em}
+.featureCopy p {font-size:1.125rem;line-height:1.55;color:#e0e0d9;max-width:390px;margin:15px 0 22px}
+.reelControls {position:absolute;bottom:22px;right:24px;display:flex;gap:7px}
+.reelControls button {border:1px solid #fffa;background:#14170c77;color:white;border-radius:50%;width:35px;height:35px;display:grid;place-items:center}
+.reelControls svg {width:17px}
+.reelControls button:hover {background:var(--accent);color:#18200e}
+.filmStrip {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;border-top:1px solid #44463c}
+.filmStrip button {position:relative;display:flex;text-align:left;align-items:center;gap:12px;padding:13px clamp(10px,1.5vw,24px);min-width:0;border-right:1px solid #40372f}
+.filmStrip button:last-child {border-right:none}
+.filmStrip button[aria-pressed=true] {background:#33251f;box-shadow:inset 0 -2px var(--accent)}
+.filmStrip button:hover {background:#352c26}
+.filmStrip button:focus-visible {outline-offset:-4px}
+.miniPoster {display:block;width:57px;height:39px;flex:none;border-radius:3px;background-position:center;background-size:cover}
+.miniPoster.ember {background-position:85% center}
+.filmStrip small {display:block;color:#aaaaa0;font-size:0.813rem;margin-bottom:3px}
+.filmStrip [aria-pressed=true] small {color:var(--accent)}
+.filmStrip strong {font-size:1.063rem;line-height:1.15;letter-spacing:-.02em}
+.brandLight {font-weight:450}
+.logoMark {border-radius:50%;background:var(--accent);color:#281811}
+.logoMark svg {stroke-width:2}
+.bar {height:68px}
+.bar nav a.active:after {bottom:13px;left:calc(50% - 3px);width:5px;height:5px;border-radius:50%}
+.home {padding-top:20px}
+.bar nav a.active {color:#f8f9f4}
+.assistantLink svg {color:var(--accent)}
+.barTools .small,.button,.glass,.outline {border-radius:999px}
+.button {color:#211612}
+.glass {background:#11140c73}
+.shelf {margin:36px 0 50px}
+.shelf h2,.panel h2 {letter-spacing:-.059em}
+.sectionHead h2 {font-size:clamp(2.16rem,3.41vw,3.24rem)}
+.sectionHead .textLink {color:#f0e5d9}
+.kicker {letter-spacing:1.65px}
+.tabs {gap:8px;margin:17px 0}
+.tabs button[aria-pressed=true] {color:#211612;background:var(--accent);border-color:var(--accent)}
+.grid {gap:clamp(12px,1.5vw,24px)}
+.poster {border-radius:7px;aspect-ratio:.88;transition:transform .3s,border-color .3s}
+.movieCard:hover .poster {transform:translateY(-3px)}
+.posterTitle {text-wrap:balance}
+.panel {background:linear-gradient(125deg,#24201d,#191615);border-radius:10px}
+.experience {background:radial-gradient(ellipse at right bottom,#33402a,transparent 65%),#151a14}
+.aiPromo {background:linear-gradient(90deg,#121810 8%,#111810ed 44%,#1925187a),url('/art/pines.webp') center/cover}
+.venueList {margin-top:18px}
+.page {padding-top:clamp(28px,4vw,65px)}
+.page > h1 {padding-bottom:22px;border-bottom:1px solid var(--line)}
+.detail {min-height:330px;border:1px solid var(--line);border-radius:10px}
+.filters,.stats div {padding:18px 22px;background:#211d1b;border:1px solid var(--line);border-radius:9px}
+.filters input,.filters select {margin-bottom:0}
+.stats strong {color:var(--accent)}
+.showRow {background:#181514;border-radius:6px}
+.showRow .outline {font-family:var(--font-body);color:var(--accent);border-color:#634a3a}
+.authForm {border-top:3px solid var(--accent);padding:clamp(22px,4vw,48px)}
+.ticket {border-top:3px solid var(--accent);background:linear-gradient(160deg,#32231c,#1b1715 45%)}
+.screenLine {filter:drop-shadow(0 -2px 7px #ffa16c55)}
+.venue svg:last-child,.textLink svg {transition:transform .2s}
+.venue:hover svg:last-child,.textLink:hover svg {transform:translate(2px,-2px)}
+@media(max-width:900px) {
+  .miniPoster {width:40px;height:34px}
+  .filmStrip button {gap:8px}
+}
+@media(max-width:720px) {
+  .bar {height:62px}
+  .home {padding-top:12px}
+  .featureFrame {align-items:flex-end;min-height:465px}
+  .featureCopy {width:100%;padding:125px 6% 24px}
+  .featureImage {background-position:77% center}
+  .featureShade {background:linear-gradient(0deg,#10130ff7 2%,#12150fc7 39%,#14190f48 72%,transparent)}
+  .frameIndex {right:14px;top:14px;font-size:0.813rem}
+  .featureCopy h1 {font-size:clamp(3.578rem,11vw,4.928rem);margin:15px 0}
+  .featureCopy p {max-width:340px;font-size:1.063rem}
+  .featureCopy .button,.featureCopy .glass {padding:10px 13px}
+  .reelControls {display:none}
+  .filmStrip {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+  .filmStrip button {padding:9px;border-bottom:1px solid var(--line)}
+  .filmStrip strong {font-size:0.938rem}
+  .filmStrip small {font-size:0.75rem}
+  .filmStrip .miniPoster {width:38px}
+  .shelf {margin:28px 0 36px}
+  .detail {min-height:0}
+}
+
+/* Printed programme surfaces meet dark auditorium surfaces throughout the app. */
+header {background:#171413;border-bottom-color:var(--line);position:relative;z-index:4}
+.bar {height:72px}
+.logo {font-size:1.688rem;letter-spacing:-1.8px}
+.logoMark {border-radius:9px;transform:rotate(-7deg)}
+.brandLight {font-weight:700}
+.logoMark svg {transform:rotate(7deg)}
+#content {display:flow-root;background:var(--bg)}
+::selection {background:#ff9477;color:#201611}
+.home {padding-top:26px}
+.spotlight {border:0;border-radius:7px;box-shadow:0 14px 40px #0003}
+.featureFrame {min-height:clamp(420px,35vw,575px);background:var(--paper)}
+.featureImage {left:44%;background-position:79% center;transform-origin:85% center}
+.featureShade {left:44%;background:linear-gradient(0deg,#120c0b56,transparent 28%)}
+.featureCopy {align-self:stretch;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;position:relative;width:44%;padding:clamp(22px,3vw,52px);background:var(--paper);color:#261c17}
+.featureCopy:after {content:"";position:absolute;top:0;bottom:0;right:-7px;width:8px;background:radial-gradient(circle at 0 7px,var(--paper) 7px,transparent 7.6px) 0 0/8px 14px repeat-y}
+.featureLabel {color:#87412a;font-weight:700}
+.featureCopy h1 {line-height:.86;font-size:clamp(3.78rem,6.44vw,6.48rem);margin:24px 0 20px}
+.featureCopy h1 em {color:#a83922}
+.featureCopy .metadata,.featureCopy p {color:#514338}
+.featureCopy .cert {border-color:#9c8b7d}
+.featureCopy .button,.featureCopy .glass {border-radius:5px}
+.featureCopy .button {background:#211b18;border-color:#211b18;color:#fff1e1}
+.featureCopy .glass {color:#35271f;background:transparent;border-color:#ac9d90;backdrop-filter:none}
+.featureCopy .button:hover,.featureCopy .glass:hover {background:#b54a2e;border-color:#b54a2e;color:white}
+.filmStrip {border-top:0;background:#25201d}
+.filmStrip button {padding:15px 18px}
+.filmStrip button[aria-pressed=true] {box-shadow:inset 0 -3px var(--accent)}
+.filmStrip strong {font-weight:650}
+.shelf {margin:clamp(32px,4vw,66px) 0}
+.sectionHead h2,.shelf > h2,.page > h1 {font-family:var(--font-display);font-weight:400;letter-spacing:-.065em}
+.sectionHead h2,.shelf > h2 {font-size:clamp(2.633rem,4.95vw,4.725rem)}
+.lineup {display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px}
+.lineup .sectionHead {display:contents}
+.lineup .sectionHead > div {grid-column:1;grid-row:1}
+.lineup .textLink {grid-column:2;grid-row:1;align-self:center}
+.lineup .tabs {grid-column:1/-1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+.lineup .grid {grid-column:1/-1}
+.movieCard {display:block;min-width:0}
+.movieCard .poster {aspect-ratio:4/5;border-radius:4px}
+.cardText h3 {font-family:var(--font-display);font-size:clamp(1.313rem,1.81vw,1.89rem);font-weight:400}
+.cardText svg {color:var(--accent)}
+.page > h1 {font-size:clamp(3.038rem,6.16vw,5.67rem);padding-bottom:28px}
+.filters {border-radius:5px;border-block:2px solid #766354;background:#25201c}
+.panel {border-radius:6px}
+.experience,.aiPromo {padding:clamp(22px,3.4vw,52px);min-height:235px}
+.experience {background:linear-gradient(100deg,#1d1412f5,#20130db0),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1100&q=80') center/cover,#33251f}
+.aiPromo {background:linear-gradient(90deg,#20131bec,#24152288),url('/art/neon.webp') center/cover}
+.showRow {border-left:3px solid var(--accent);padding:15px 20px}
+.showRow .outline {border-style:dashed;border-radius:4px}
+.available {background:#32454e;color:#eaf6ff}
+.selected {background:var(--accent);color:#21140e}
+.seating {background:radial-gradient(ellipse at center top,#3b2a24,#1c1817 64%)}
+.summary,.ticket,.authForm {background:var(--paper);color:#271c17;border:0;border-top:5px solid var(--accent)}
+.summary p,.ticket p,.authForm p,.authForm small {color:#5c5046}
+.ticket .kicker,.authForm .kicker,.authForm .textLink,.ticket .textLink {color:#913d28}
+.authForm input {background:#fffaf0;color:#241914;border-color:#ac9d8d;color-scheme:light}
+.summary [role="alert"],.ticket [role="alert"],.authForm [role="alert"] {color:#962e23!important}
+.stats div {border-top:3px solid var(--accent)}
+.footerDemo {min-height:120svh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;text-align:center}
+.footerDemo h1 {font:italic clamp(2.7rem,7.7vw,6.75rem)/1 var(--font-display);letter-spacing:-.055em}
+@media(max-width:900px) and (min-width:721px) {
+  .featureCopy {width:50%}
+  .featureImage,.featureShade {left:50%}
+  .filmStrip button {padding:12px 8px}
+}
+@media(max-width:720px) {
+  .bar {height:62px}
+  .home {padding-top:14px}
+  .featureFrame {display:grid;grid-template-columns:1fr;grid-template-rows:clamp(200px,48vw,315px) auto;min-height:0}
+  .featureImage,.featureShade {inset:0;grid-row:1}
+  .featureCopy {grid-row:2;width:100%;padding:23px}
+  .featureCopy:after {display:none}
+  .featureCopy h1 {font-size:clamp(3.173rem,9.9vw,4.388rem);line-height:.96;margin:15px 0}
+  .featureCopy h1 em {display:inline}
+  .featureCopy p {margin:10px 0 17px}
+  .filmStrip button {padding:8px 10px}
+  .lineup {gap:12px}
+  .sectionHead h2 {font-size:2.835rem}
+  .filters {padding:14px}
+  .detail {flex-direction:column}
+  .detail img {width:90px}
+}
+.wrap.home:has(.scrubSpotlight) {width:100%;padding-top:0}
+.home:has(.scrubSpotlight) > :not(.scrubSpotlight) {width:min(1440px,92%);margin-inline:auto}
+.scrubSpotlight .filmStrip {padding-inline:4%}
+.scrubArrow {display:grid;place-items:center;height:42px;width:42px;border-radius:50%;border:1px solid #ffffff66;background:#21181588}
+.scrubArrow:hover {background:#4b3027}
+.relatedFilms {margin-top:24px}
+.movieCard:has(.poster:not(:has(.posterTitle))) .poster {aspect-ratio:2/3;background-position:center}
+@media(max-width:720px) {.scrubSpotlight .filmStrip {padding-inline:0}}
+
+html:has(dialog[data-cinema-intro][open]) {overflow:hidden}
+h1,h2,h3,.sectionHead h2,.shelf > h2,.page > h1,.cardText h3 {
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.04em;
+  overflow-wrap:break-word;
+}
+.kicker,.filmStrip small,.legend {letter-spacing:.07em}
+.metadata,.movieCard small {flex-wrap:wrap}
+.filmStrip button > span:last-child {min-width:0;overflow-wrap:break-word}
+.seatGrid button {font-variant-numeric:tabular-nums;min-height:40px}
+@media (max-width:1000px) {
+  .bar {gap:2%}
+  .bar nav,.barTools {gap:12px}
+}
+@media (min-width:721px) and (max-width:1000px) {
+  .menu {display:flex;padding:7px}
+  .bar nav {display:none}
+  .bar nav.open {position:absolute;z-index:5;inset:100% 0 auto;height:auto;display:flex;flex-wrap:wrap;gap:20px;padding:18px 4%;background:#181615}
+  .bar nav.open a.active:after {bottom:-6px}
+}
+@media(max-width:400px) {
+  .barTools,.logo {gap:5px}
+  .bar .logo {font-size:1.4rem}
+  .bar .small {padding:7px 10px}
+  .filmStrip button {align-items:flex-start}
+}

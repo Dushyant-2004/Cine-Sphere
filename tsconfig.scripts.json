@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "outDir": ".tools-build",
+    "noEmit": false,
+    "incremental": false
+  },
+  "include": [
+    "scripts/*.ts",
+    "tests/*.ts"
+  ]
+}
