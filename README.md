@@ -136,5 +136,3 @@ The built-in image generator produced the local space-exploration still in `publ
 - This demo simulates payment and cancellation. Live charging, refunds, provider webhooks, signed admission validation and real cinema catalog feeds require separate integrations.
 - The optional AI provider requires your own credentials. The rest of the app works without them.
 
-#   C i n e - S p h e r e  
- 
