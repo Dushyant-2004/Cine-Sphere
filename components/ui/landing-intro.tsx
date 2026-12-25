@@ -27,14 +27,20 @@ export function LandingIntro() {
 
   const dialog = <dialog ref={dialogRef} className={styles.intro} aria-label="CineSphere opening animation">
     <div className={styles.stage} aria-hidden="true">
-      <img className={styles.auditorium} src="/intro/auditorium.png" alt="" width={612} height={407} fetchPriority="high"/>
+      <div className={styles.world}>
+        <img className={styles.auditorium} src="/intro/auditorium.png" alt="" width={612} height={407} fetchPriority="high"/>
+        <div className={styles.screenFrame}>
+          <span className={styles.screenBg}/>
+          <img className={styles.projected} src="/intro/popcorn.png" alt="" width={446} height={480} fetchPriority="high"/>
+        </div>
+      </div>
       <div className={styles.vignette}/>
+      <div className={styles.veil}/>
       <div className={styles.beam}/>
-      <div className={styles.screenGlow}/>
-      <div className={styles.bars}><i/><i/></div>
       <div className={styles.hero}>
         <div className={styles.art}>
-          <img src="/intro/popcorn.png" alt="" width={446} height={480} fetchPriority="high"/>
+          <img src="/intro/popcorn-cut.webp" alt="" width={446} height={480}/>
+          <span className={styles.bits}>{[0, 1, 2, 3, 4, 5].map(n => <i key={n} style={{"--n": n} as CSSProperties}/>)}</span>
         </div>
         <div className={styles.type}>
           <span className={styles.upper}>{upper.map((letter, i) => <i key={i} style={{"--i": i} as CSSProperties}>{letter}</i>)}</span>
@@ -43,6 +49,7 @@ export function LandingIntro() {
       </div>
       <div className={styles.flash}/>
       <div className={styles.grain}/>
+      <div className={styles.bars}><i/><i/></div>
       <div className={styles.tagline}><em/>Step into the movie experience<em/></div>
       <div className={styles.track}><i/></div>
     </div>
